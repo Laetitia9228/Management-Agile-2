@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Management Agile et Inclusif pour Managers du Service Public</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fbf7f3;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #062f4d 0%, #4a6fa5 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><defs><pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M 50 0 L 0 0 0 50" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>') center/cover;
+            opacity: 0.3;
+        }
+
+        .logo {
+            background: white;
+            color: #062f4d;
+            padding: 15px 30px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 30px;
+            font-weight: bold;
+            font-size: 18px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo img {
+            height: 40px;
+            width: auto;
+            vertical-align: middle;
+            margin-right: 10px;
+        }
+
+        .header h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .header .subtitle {
+            font-size: 1.3rem;
+            font-weight: 300;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .date-info {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 20px 40px;
+            border-radius: 15px;
+            margin-top: 40px;
+            display: inline-block;
+            position: relative;
+            z-index: 1;
+        }
+
+        .date-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .date-info p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Section styling */
+        .section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: #062f4d;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #fff76e, #ff583a);
+            display: block;
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+
+        /* Programme Section */
+        .programme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .programme-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(6, 47, 77, 0.1);
+            border-left: 5px solid #062f4d;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .programme-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(6, 47, 77, 0.15);
+        }
+
+        .programme-card h3 {
+            color: #062f4d;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .programme-card h3::before {
+            content: '▶';
+            color: #fff76e;
+            margin-right: 10px;
+            font-size: 1rem;
+        }
+
+        .programme-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .programme-card li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f6ecdd;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .programme-card li::before {
+            content: '•';
+            color: #9fb0ff;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Accordéon pour mobile */
+        .accordion {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .programme-grid {
+                display: none;
+            }
+            
+            .accordion {
+                display: block;
+            }
+            
+            .accordion-item {
+                background: white;
+                border-radius: 10px;
+                margin-bottom: 15px;
+                box-shadow: 0 4px 15px rgba(6, 47, 77, 0.1);
+                overflow: hidden;
+            }
+            
+            .accordion-header {
+                background: #062f4d;
+                color: white;
+                padding: 20px;
+                cursor: pointer;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                transition: background-color 0.3s ease;
+            }
+            
+            .accordion-header:hover {
+                background: #4a6fa5;
+            }
+            
+            .accordion-content {
+                padding: 0;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease, padding 0.3s ease;
+            }
+            
+            .accordion-content.active {
+                padding: 20px;
+                max-height: 500px;
+            }
+            
+            .accordion-arrow {
+                transform: rotate(0deg);
+                transition: transform 0.3s ease;
+            }
+            
+            .accordion-arrow.active {
+                transform: rotate(180deg);
+            }
+        }
+
+        /* Map Section */
+        .map-container {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 8px 25px rgba(6, 47, 77, 0.1);
+            margin-bottom: 40px;
+        }
+
+        .map-info {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .map-info h3 {
+            color: #062f4d;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .map-info p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .map-frame {
+            width: 100%;
+            height: 400px;
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Downloads Section */
+        .downloads {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 8px 25px rgba(6, 47, 77, 0.1);
+            text-align: center;
+        }
+
+        .download-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, #062f4d 0%, #4a6fa5 100%);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(6, 47, 77, 0.3);
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(6, 47, 77, 0.4);
+        }
+
+        .download-btn::before {
+            content: '📄';
+            font-size: 1.5rem;
+        }
+
+        /* Visual Banner */
+        .visual-banner {
+            background: linear-gradient(135deg, #f6ecdd 0%, #e3c2a3 100%);
+            padding: 60px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .visual-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><defs><linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%23fff76e;stop-opacity:0.1" /><stop offset="50%" style="stop-color:%23ff583a;stop-opacity:0.1" /><stop offset="100%" style="stop-color:%239fb0ff;stop-opacity:0.1" /></linearGradient></defs><circle cx="200" cy="100" r="50" fill="url(%23grad1)"/><circle cx="600" cy="200" r="80" fill="url(%23grad1)"/><circle cx="1000" cy="150" r="60" fill="url(%23grad1)"/><circle cx="400" cy="300" r="40" fill="url(%23grad1)"/><circle cx="800" cy="50" r="70" fill="url(%23grad1)"/></svg>') center/cover;
+            opacity: 0.5;
+        }
+
+        .visual-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .visual-content h2 {
+            font-size: 2.5rem;
+            color: #062f4d;
+            margin-bottom: 30px;
+        }
+
+        .visual-content p {
+            font-size: 1.3rem;
+            color: #062f4d;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            opacity: 0.8;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(6, 47, 77, 0.1);
+        }
+
+        .feature-card .icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .feature-card h4 {
+            color: #062f4d;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 0.9rem;
+            opacity: 1;
+        }
+
+        /* Footer */
+        .footer {
+            background: #062f4d;
+            color: white;
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #fff76e;
+        }
+
+        .footer-section p, .footer-section a {
+            color: white;
+            text-decoration: none;
+            margin-bottom: 10px;
+            display: block;
+            opacity: 0.9;
+        }
+
+        .footer-section a:hover {
+            opacity: 1;
+            color: #fff76e;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 30px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .header .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .date-info {
+                padding: 15px 25px;
+            }
+            
+            .section {
+                padding: 40px 0;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .download-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .download-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .visual-content h2 {
+                font-size: 2rem;
+            }
+            
+            .visual-content p {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Accessibility */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* Focus styles */
+        a:focus, button:focus {
+            outline: 2px solid #fff76e;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <!-- Votre logo sera intégré ici une fois le fichier fourni -->
+                <span style="color: #062f4d;">📊</span> FACILICOACH - ACCOMPAGNEMENT INDIVIDUEL & COLLECTIF
+            </div>
+            <h1>Management Agile et Inclusif</h1>
+            <p class="subtitle">Formation certifiante pour Managers du Service Public</p>
+            <div class="date-info">
+                <h3>📅 30 Septembre 2024</h3>
+                <p>9h00 - 17h00 | Colombes (92)</p>
+            </div>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Programme de Formation</h2>
+            
+            <!-- Version desktop/tablette -->
+            <div class="programme-grid">
+                <div class="programme-card">
+                    <h3>Préparation en Amont</h3>
+                    <ul>
+                        <li>Capsules vidéo introductives (management agile, intelligence émotionnelle)</li>
+                        <li>Questionnaire de recueil des attentes</li>
+                    </ul>
+                </div>
+                
+                <div class="programme-card">
+                    <h3>Matinée (9h - 12h30)</h3>
+                    <ul>
+                        <li>Introduction et icebreaker</li>
+                        <li>Classe inversée : restitution des capsules</li>
+                        <li>Mise en lien avec les enjeux du service public</li>
+                        <li>Étude de cas collaborative</li>
+                    </ul>
+                </div>
+                
+                <div class="programme-card">
+                    <h3>Après-midi (14h - 17h)</h3>
+                    <ul>
+                        <li>Jeu de rôles inclusif</li>
+                        <li>World Café pour plan d'action</li>
+                        <li>Atelier de co-design</li>
+                        <li>Évaluation et définition du "petit pas"</li>
+                    </ul>
+                </div>
+                
+                <div class="programme-card">
+                    <h3>Suivi Post-Formation</h3>
+                    <ul>
+                        <li>Séance de co-développement (3h)</li>
+                        <li>Coaching collectif distanciel (3h)</li>
+                        <li>Auto-évaluation et partage d'expériences</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Version mobile accordéon -->
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(0)">
+                        <span>Préparation en Amont</span>
+                        <span class="accordion-arrow">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <ul>
+                            <li>Capsules vidéo introductives (management agile, intelligence émotionnelle)</li>
+                            <li>Questionnaire de recueil des attentes</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(1)">
+                        <span>Matinée (9h - 12h30)</span>
+                        <span class="accordion-arrow">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <ul>
+                            <li>Introduction et icebreaker</li>
+                            <li>Classe inversée : restitution des capsules</li>
+                            <li>Mise en lien avec les enjeux du service public</li>
+                            <li>Étude de cas collaborative</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(2)">
+                        <span>Après-midi (14h - 17h)</span>
+                        <span class="accordion-arrow">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <ul>
+                            <li>Jeu de rôles inclusif</li>
+                            <li>World Café pour plan d'action</li>
+                            <li>Atelier de co-design</li>
+                            <li>Évaluation et définition du "petit pas"</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(3)">
+                        <span>Suivi Post-Formation</span>
+                        <span class="accordion-arrow">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <ul>
+                            <li>Séance de co-développement (3h)</li>
+                            <li>Coaching collectif distanciel (3h)</li>
+                            <li>Auto-évaluation et partage d'expériences</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="visual-banner">
+        <div class="container">
+            <div class="visual-content">
+                <h2>Une Formation Innovante et Inclusive</h2>
+                <p>Développez vos compétences managériales avec des méthodes agiles adaptées au service public</p>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <span class="icon">🎯</span>
+                        <h4>Approche Pratique</h4>
+                        <p>Outils immédiatement applicables dans votre environnement professionnel</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="icon">🤝</span>
+                        <h4>Management Inclusif</h4>
+                        <p>Techniques pour favoriser la diversité et l'inclusion dans vos équipes</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="icon">⚡</span>
+                        <h4>Méthodes Agiles</h4>
+                        <p>Adaptez l'agilité aux contraintes du secteur public</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="icon">🎓</span>
+                        <h4>Suivi Personnalisé</h4>
+                        <p>Accompagnement post-formation avec co-développement</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Lieu de Formation</h2>
+            <div class="map-container">
+                <div class="map-info">
+                    <h3>📍 Adresse</h3>
+                    <p><strong>83 Boulevard Charles de Gaulle<br>92700 Colombes</strong></p>
+                    <p>Facilement accessible en transports en commun</p>
+                </div>
+                <iframe 
+                    class="map-frame"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2623.8764534665446!2d2.2516537156743395!3d48.92464757929119!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e66f8c3c3c3c3d%3A0x1234567890abcdef!2s83%20Boulevard%20Charles%20de%20Gaulle%2C%2092700%20Colombes!5e0!3m2!1sfr!2sfr!4v1647884400000!5m2!1sfr!2sfr"
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="Localisation de la formation - 83 Boulevard Charles de Gaulle, Colombes">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Documents à Télécharger</h2>
+            <div class="downloads">
+                <h3 style="color: #062f4d; margin-bottom: 30px;">Préparez votre formation</h3>
+                <div class="download-buttons">
+                    <a href="#" class="download-btn" onclick="alert('Programme complet disponible - contactez-nous pour recevoir le PDF')">
+                        Programme Complet
+                    </a>
+                    <a href="#" class="download-btn" onclick="alert('Livret stagiaire disponible - contactez-nous pour recevoir le PDF')">
+                        Livret Stagiaire
+                    </a>
+                </div>
+                <p style="margin-top: 30px; color: #666; font-style: italic;">
+                    Les documents seront envoyés par email après inscription
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Contact Formateur</h3>
+                    <p><strong>Laëtitia Terlutte</strong></p>
+                    <p>📧 <a href="mailto:contact@facilicoach.fr">contact@facilicoach.fr</a></p>
+                    <p>📞 <a href="tel:0661688551">06 61 68 85 51</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Accessibilité & Inclusion</h3>
+                    <p>Cette formation est conçue avec des supports accessibles</p>
+                    <p>Adaptation possible selon vos besoins</p>
+                    <p>Contactez-nous pour toute demande spécifique</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Facilicoach - Accompagnement Individuel & Collectif</p>
+                <p>Formation certifiante - Organisme de formation professionnelle</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleAccordion(index) {
+            const content = document.querySelectorAll('.accordion-content')[index];
+            const arrow = document.querySelectorAll('.accordion-arrow')[index];
+            
+            // Fermer tous les autres accordéons
+            document.querySelectorAll('.accordion-content').forEach((item, i) => {
+                if (i !== index) {
+                    item.classList.remove('active');
+                    document.querySelectorAll('.accordion-arrow')[i].classList.remove('active');
+                }
+            });
+            
+            // Toggle l'accordéon actuel
+            content.classList.toggle('active');
+            arrow.classList.toggle('active');
+        }
+
+        // Smooth scroll pour les liens internes
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animation au scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observer les cartes de programme
+        document.querySelectorAll('.programme-card, .feature-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
